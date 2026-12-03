@@ -26,4 +26,9 @@ public class Portfolio {
     public String getName() {
         return name;
     }
+
+    public static void  main(String[] args) {
+        Portfolio op=new Portfolio("bindhu");
+        op.buy("$",5, BigDecimal.valueOf(0.05));
+    }
 }
