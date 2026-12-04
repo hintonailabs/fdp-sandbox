@@ -1,4 +1,4 @@
 # CRT Mentors
 
 | Name | Department | Subjects I teach | One thing I want to learn this week |
-| pavan| AI&ML| AI | 3 weeks|
+| pavan| AI&ML| AI | |To improve my practical knowledge of Git and GitHub, including branching, committing, pushing code.
