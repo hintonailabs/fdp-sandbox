@@ -26,25 +26,11 @@ public class Holding {
         this.totalCost = this.totalCost.add(price.multiply(BigDecimal.valueOf(quantity)));
     }
 
-    // sell shares
-    public void sell(int q, double p) {
-        System.out.println("selling " + q);
-        this.quantity = this.quantity - q;
-        double avg = totalCost.doubleValue() / (quantity + q);
-        // totalCost = totalCost.subtract(BigDecimal.valueOf(avg * q));
-        this.totalCost = BigDecimal.valueOf(totalCost.doubleValue() - avg * q);
-    }
-
     public BigDecimal averageCost() {
         if (quantity == 0) {
             return BigDecimal.ZERO;
         }
         return totalCost.divide(BigDecimal.valueOf(quantity), 2, RoundingMode.HALF_UP);
-    }
-
-    public double profit(double currentPrice) {
-        double x = currentPrice * quantity - totalCost.doubleValue();
-        return x;
     }
 
     public String getSymbol() {
