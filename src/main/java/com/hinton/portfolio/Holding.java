@@ -33,6 +33,10 @@ public class Holding {
         return totalCost.divide(BigDecimal.valueOf(quantity), 2, RoundingMode.HALF_UP);
     }
 
+    public BigDecimal marketValue(BigDecimal price) {
+        return price.multiply(BigDecimal.valueOf(this.quantity));
+    }
+
     public String getSymbol() {
         return symbol;
     }
@@ -40,4 +44,6 @@ public class Holding {
     public int getQuantity() {
         return quantity;
     }
+
+    public BigDecimal getTotalCost() { return totalCost;}
 }

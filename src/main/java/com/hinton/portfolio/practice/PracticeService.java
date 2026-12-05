@@ -2,6 +2,7 @@ package com.hinton.portfolio.practice;
 
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,7 +23,7 @@ public class PracticeService {
     public String describeTrade(String tradeLine) {
         String action = tradeLine.split(",")[0];
 
-        if (action == "BUY") {
+        if (action.equals("BUY")) {
             return "This is a buy order";
         }
         return "Not a buy order";
@@ -35,7 +36,7 @@ public class PracticeService {
     public String totalCharges() {
         double charge1 = 0.10;
         double charge2 = 0.20;
-        double total = charge1 + charge2;
+        BigDecimal total = BigDecimal.valueOf(charge1).add(BigDecimal.valueOf(charge2));
 
         return "Total charges: " + total;
     }
@@ -50,6 +51,7 @@ public class PracticeService {
         try {
             quantity = Integer.parseInt(quantityText);
         } catch (NumberFormatException e) {
+            return "Invalid quantity";
         }
 
         return "Buying " + quantity + " shares";
@@ -63,7 +65,7 @@ public class PracticeService {
         int[] closingPrices = {1500, 1520, 1490, 1510, 1535};
         List<String> lines = new ArrayList<>();
 
-        for (int i = 0; i <= closingPrices.length; i++) {
+        for (int i = 0; i < closingPrices.length; i++) {
             lines.add("Day " + (i + 1) + ": " + closingPrices[i]);
         }
         return lines;
@@ -95,8 +97,12 @@ public class PracticeService {
         List<String> lines = new ArrayList<>();
 
         for (String symbol : held) {
-            double price = latest.get(symbol);
-            lines.add(symbol + ": " + price);
+            if (latest.containsKey(symbol)) {
+                double price = latest.get(symbol);
+                lines.add(symbol + ": " + price);
+            }else {
+                lines.add(symbol + ": No price yet" );
+            }
         }
         return lines;
     }
