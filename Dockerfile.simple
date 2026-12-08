@@ -1,0 +1,8 @@
+# Day 5, step 1: the simplest Dockerfile that works.
+# It needs the jar built first on your laptop:  mvn package -DskipTests
+# Compare its size with the two-stage Dockerfile:  docker images fdp-sandbox
+
+FROM eclipse-temurin:17-jdk
+COPY target/fdp-sandbox-1.0.0.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

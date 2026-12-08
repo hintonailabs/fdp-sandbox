@@ -1,0 +1,18 @@
+# Files Docker should NOT send into the build. Smaller, faster, no secrets.
+.git
+.github
+.idea
+.vscode
+*.iml
+.DS_Store
+python
+sql
+*.md
+*.txt
+_*
+# target/ is kept so Dockerfile.simple can copy the jar you built on your laptop.
+target/classes
+target/test-classes
+target/generated-*
+target/maven-*
+target/surefire-reports
